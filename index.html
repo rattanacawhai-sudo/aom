@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฟอร์มจองคิว - Rattana Nail & Spa</title>
+  <style>
+    :root {
+      --bg: #fff9fb;
+      --card: #ffffff;
+      --primary: #f28fb1;
+      --primary-dark: #d96b92;
+      --accent: #ffeef4;
+      --header-grad: linear-gradient(135deg, #f6a5c0 0%, #f8bbd0 52%, #fce4ec 100%);
+      --text: #4a353e;
+      --muted: #8a6c78;
+      --border: #f8dce6;
+      --success: #e06c9f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+      background: linear-gradient(180deg, #ffeaf2 0%, var(--bg) 280px);
+      color: var(--text);
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--header-grad);
+      color: #5c2d42;
+      border: 1.5px solid #f7c8d9;
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 12px 28px rgba(242, 143, 177, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.95;
+      line-height: 1.55;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(242, 143, 177, 0.08);
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #8c3f61;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="datetime-local"],
+    textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fffcfd;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(242, 143, 177, 0.22);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fffdfd;
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    .chip input:checked + span {
+      background: var(--accent);
+      border-color: var(--primary);
+      color: #a83c67;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(242, 143, 177, 0.2);
+    }
+
+    .preview-box {
+      background: #fff5f9;
+      border: 1.5px dashed #f3b8ce;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
